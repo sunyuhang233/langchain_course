@@ -1,0 +1,15 @@
+{
+  "name": "langchain-course-docs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LangChain 系统性自学课程（27 课 · 154 个独立 Demo）VitePress 学习网站",
+  "scripts": {
+    "sync": "python3 scripts/generate_site.py",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}
