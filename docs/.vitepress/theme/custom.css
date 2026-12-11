@@ -1,0 +1,869 @@
+/* =========================================================
+   LangChain 学习站 · 定制主题样式
+   Emerald / Teal 品牌色 + 精致阅读排版 + 交互组件体系
+   ========================================================= */
+
+:root {
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #0d9488;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(13, 148, 136, 0.11);
+
+  --vp-c-bg: #fcfcfd;
+  --vp-c-bg-alt: #f5f7f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f2f5f5;
+
+  --vp-c-divider: #e4eae9;
+  --vp-c-gutter: #e4eae9;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(125deg, #0f766e 0%, #0d9488 48%, #059669 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle at 50% 50%,
+    rgba(20, 184, 166, 0.22) 0%,
+    rgba(16, 185, 129, 0.08) 45%,
+    transparent 72%
+  );
+  --vp-home-hero-image-filter: blur(48px);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: #0f766e;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: #0d9488;
+  --vp-button-brand-active-bg: #115e59;
+
+  --lc-card-bg: #ffffff;
+  --lc-card-border: #e2e8e7;
+  --lc-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -12px rgba(15, 118, 110, 0.14);
+  --lc-card-shadow-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 14px 28px -14px rgba(15, 118, 110, 0.24);
+  --lc-accent-soft: rgba(15, 118, 110, 0.08);
+  --lc-done-bg: #ecfdf5;
+  --lc-done-border: #a7f3d0;
+  --lc-done-text: #047857;
+}
+
+.dark {
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #0d9488;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.14);
+
+  --vp-c-bg: #0c1112;
+  --vp-c-bg-alt: #101719;
+  --vp-c-bg-elv: #141d20;
+  --vp-c-bg-soft: #152023;
+
+  --vp-c-divider: #223035;
+  --vp-c-gutter: #1b262a;
+
+  --vp-home-hero-name-background: linear-gradient(125deg, #5eead4 0%, #2dd4bf 50%, #34d399 100%);
+
+  --vp-button-brand-text: #06211e;
+  --vp-button-brand-bg: #2dd4bf;
+  --vp-button-brand-hover-text: #06211e;
+  --vp-button-brand-hover-bg: #5eead4;
+
+  --lc-card-bg: #121b1e;
+  --lc-card-border: #223136;
+  --lc-card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --lc-card-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --lc-accent-soft: rgba(45, 212, 191, 0.11);
+  --lc-done-bg: rgba(16, 185, 129, 0.14);
+  --lc-done-border: rgba(52, 211, 153, 0.35);
+  --lc-done-text: #6ee7b7;
+}
+
+/* 顶部阅读进度条 */
+.lc-reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  z-index: 100;
+  pointer-events: none;
+  background: transparent;
+}
+
+.lc-reading-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0f766e, #14b8a6, #34d399);
+  transition: width 80ms linear;
+}
+
+/* 导航栏玻璃态与精致分隔 */
+.VPNavBar {
+  backdrop-filter: saturate(160%) blur(12px);
+}
+
+.VPNavBarTitle .logo {
+  border-radius: 7px;
+  height: 26px;
+}
+
+/* 侧边栏优化 */
+.VPSidebarItem.is-active > .item > .link > .text {
+  font-weight: 600;
+}
+
+.VPSidebarItem.level-1.is-active > .item {
+  background: var(--vp-c-brand-soft);
+  border-radius: 8px;
+  padding-left: 10px;
+  margin-left: -10px;
+}
+
+/* 首页 Hero 视觉氛围与层级 */
+.VPHome {
+  position: relative;
+}
+
+.VPHomeHero {
+  padding-top: 72px !important;
+  padding-bottom: 44px !important;
+}
+
+.VPHomeHero .name {
+  letter-spacing: -0.025em;
+  line-height: 1.15 !important;
+}
+
+.VPHomeHero .text {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em;
+  margin-top: 8px;
+}
+
+.VPHomeHero .tagline {
+  max-width: 620px;
+  font-size: 1.05rem !important;
+  line-height: 1.7 !important;
+  color: var(--vp-c-text-2);
+}
+
+.VPFeatures .VPFeature {
+  background: var(--lc-card-bg);
+  border: 1px solid var(--lc-card-border);
+  border-radius: 16px;
+  box-shadow: var(--lc-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.VPFeatures .VPFeature:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: var(--lc-card-shadow-hover);
+}
+
+.VPFeatures .VPFeature .icon {
+  background: var(--lc-accent-soft);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+}
+
+/* =========================================================
+   首页仪表盘与 8 大阶段路线图
+   ========================================================= */
+.lc-home-dashboard {
+  max-width: 1152px;
+  margin: 28px auto 64px;
+  padding: 0 24px;
+}
+
+.lc-progress-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: var(--lc-card-bg);
+  border: 1px solid var(--lc-card-border);
+  box-shadow: var(--lc-card-shadow);
+  margin-bottom: 44px;
+}
+
+.lc-progress-banner-left {
+  flex: 1 1 360px;
+}
+
+.lc-banner-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 6px;
+}
+
+.lc-banner-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.lc-banner-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 20px !important;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lc-banner-stat {
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+.lc-banner-stat strong {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+
+.lc-progress-rail {
+  height: 9px;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.lc-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0f766e 0%, #14b8a6 60%, #34d399 100%);
+  transition: width 0.35s ease;
+}
+
+.lc-progress-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lc-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  background: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text) !important;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.lc-cta-primary:hover {
+  background: var(--vp-button-brand-hover-bg);
+  transform: translateY(-1px);
+}
+
+.lc-cta-ghost {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lc-cta-ghost:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-text-3);
+}
+
+.lc-roadmap-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.lc-roadmap-heading {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 24px !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lc-roadmap-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+  max-width: 520px;
+}
+
+.lc-stage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 768px) {
+  .lc-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lc-stage-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: var(--lc-card-bg);
+  border: 1px solid var(--lc-card-border);
+  box-shadow: var(--lc-card-shadow);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lc-stage-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-2);
+  box-shadow: var(--lc-card-shadow-hover);
+}
+
+.lc-stage-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.lc-stage-num {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--vp-c-brand-1);
+}
+
+.lc-stage-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--lc-accent-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.lc-stage-title {
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 18px !important;
+  font-weight: 700;
+  color: var(--vp-c-text-1);
+}
+
+.lc-stage-sub {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+.lc-stage-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.lc-stage-lesson-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  text-decoration: none !important;
+  color: var(--vp-c-text-1) !important;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  transition: all 0.16s ease;
+}
+
+.lc-stage-lesson-link:hover {
+  border-color: var(--vp-c-brand-2);
+  background: var(--lc-accent-soft);
+}
+
+.lc-stage-lesson-link.is-done {
+  background: var(--lc-done-bg);
+  border-color: var(--lc-done-border);
+}
+
+.lc-lesson-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--lc-card-bg);
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.lc-stage-lesson-link.is-done .lc-lesson-dot {
+  background: var(--vp-c-brand-1);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.dark .lc-stage-lesson-link.is-done .lc-lesson-dot {
+  color: #06211e;
+}
+
+.lc-lesson-name {
+  font-weight: 500;
+}
+
+.lc-stage-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 12.5px;
+}
+
+.lc-stage-progress-text {
+  color: var(--vp-c-text-3);
+  font-weight: 500;
+}
+
+.lc-stage-enter {
+  font-weight: 600;
+  color: var(--vp-c-brand-1) !important;
+  text-decoration: none !important;
+}
+
+.lc-stage-enter:hover {
+  text-decoration: underline !important;
+}
+
+/* =========================================================
+   课程页顶部信息头卡 (LessonHeader)
+   ========================================================= */
+.lc-lesson-header {
+  margin: 18px 0 26px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--lc-card-bg);
+  border: 1px solid var(--lc-card-border);
+  box-shadow: var(--lc-card-shadow);
+}
+
+.lc-lesson-header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.lc-lesson-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lc-pill-stage {
+  background: var(--lc-accent-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.lc-pill-muted {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.lc-pill.level-easy {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.dark .lc-pill.level-easy {
+  color: #6ee7b7;
+}
+
+.lc-pill.level-mid {
+  background: rgba(245, 158, 11, 0.14);
+  color: #b45309;
+}
+
+.dark .lc-pill.level-mid {
+  color: #fcd34d;
+}
+
+.lc-pill.level-hard {
+  background: rgba(99, 102, 241, 0.14);
+  color: #4338ca;
+}
+
+.dark .lc-pill.level-hard {
+  color: #a5b4fc;
+}
+
+.lc-complete-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  transition: all 0.18s ease;
+}
+
+.lc-complete-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+
+.lc-complete-btn.is-done {
+  background: var(--lc-done-bg);
+  border-color: var(--lc-done-border);
+  color: var(--lc-done-text);
+}
+
+.lc-complete-icon {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lc-lesson-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 13px;
+}
+
+.lc-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-meta-progress {
+  margin-left: auto;
+}
+
+.lc-meta-label {
+  color: var(--vp-c-text-3);
+  font-weight: 500;
+}
+
+.lc-meta-code {
+  font-size: 12px !important;
+  padding: 2px 7px !important;
+  border-radius: 6px !important;
+}
+
+.lc-meta-link {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lc-meta-link:hover {
+  text-decoration: underline;
+}
+
+.lc-meta-text {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.lc-api-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--vp-c-divider);
+}
+
+.lc-api-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vp-c-text-3);
+  margin-right: 2px;
+}
+
+.lc-api-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lc-api-chip {
+  font-size: 12px !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  background: var(--lc-accent-soft) !important;
+  color: var(--vp-c-brand-1) !important;
+  font-weight: 600;
+}
+
+/* =========================================================
+   课后自测清单卡片 (LessonChecklist)
+   ========================================================= */
+.lc-checklist-card {
+  margin-top: 40px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--lc-card-bg);
+  border: 1px solid var(--lc-card-border);
+  box-shadow: var(--lc-card-shadow);
+}
+
+.lc-checklist-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.lc-checklist-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 4px;
+}
+
+.lc-checklist-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  font-size: 18px !important;
+  font-weight: 700;
+}
+
+.lc-checklist-counter {
+  font-family: var(--vp-font-family-mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+}
+
+.lc-checklist-list {
+  list-style: none !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lc-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin: 0 !important;
+}
+
+.lc-checklist-item:hover {
+  border-color: var(--vp-c-brand-2);
+}
+
+.lc-checklist-item.is-checked {
+  background: var(--lc-done-bg);
+  border-color: var(--lc-done-border);
+}
+
+.lc-checkbox-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 1.5px solid var(--vp-c-text-3);
+  background: var(--lc-card-bg);
+  font-size: 12px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.lc-checklist-item.is-checked .lc-checkbox-box {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+}
+
+.dark .lc-checklist-item.is-checked .lc-checkbox-box {
+  color: #06211e;
+}
+
+.lc-checkbox-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--vp-c-text-1);
+}
+
+.lc-checklist-item.is-checked .lc-checkbox-text {
+  color: var(--lc-done-text);
+}
+
+.lc-challenge-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--lc-accent-soft);
+  border: 1px solid rgba(13, 148, 136, 0.2);
+  margin-bottom: 18px;
+}
+
+.lc-challenge-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vp-c-brand-1);
+  margin-bottom: 4px;
+}
+
+.lc-challenge-text {
+  margin: 0 !important;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--vp-c-text-1);
+}
+
+.lc-checklist-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+
+.lc-checklist-hint {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+
+/* =========================================================
+   正文排版、表格、容器与代码块细节打磨
+   ========================================================= */
+.vp-doc h1 {
+  letter-spacing: -0.025em;
+  font-weight: 800;
+}
+
+.vp-doc h2 {
+  margin-top: 40px;
+  padding-top: 20px;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--lc-card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+.vp-doc th {
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid var(--lc-card-border);
+}
+
+.vp-doc td,
+.vp-doc th {
+  border-left: none;
+  border-right: none;
+  padding: 10px 14px;
+}
+
+.vp-doc tr:hover td {
+  background: var(--lc-accent-soft);
+}
+
+.vp-doc .custom-block {
+  border-radius: 12px;
+  border-width: 1px;
+  padding: 16px 18px;
+}
+
+.vp-doc .custom-block.tip {
+  border-color: rgba(13, 148, 136, 0.25);
+  background: rgba(13, 148, 136, 0.06);
+}
+
+.vp-doc .custom-block.warning {
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}

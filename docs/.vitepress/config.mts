@@ -3,34 +3,36 @@ import sidebar from './sidebar.json'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: 'LangChain 学习笔记',
-  description: '从零基础到精通：27 节系统课程 · 154 个独立可运行 Demo，涵盖 LangChain、RAG、LangGraph、多代理与 Deep Agents',
+  title: 'LangChain 学习站',
+  description: '27 节系统实战课程 · 154 个独立可运行 Demo，系统掌握 LangChain、RAG、LangGraph、多代理协作与 Deep Agents',
   base: '/langchain_course/',
   cleanUrls: true,
   lastUpdated: true,
+
+  head: [
+    ['meta', { name: 'theme-color', content: '#0f766e' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/langchain_course/logo.svg' }]
+  ],
 
   markdown: {
     lineNumbers: true
   },
 
   themeConfig: {
+    logo: '/logo.svg',
     siteTitle: 'LangChain 学习站',
     nav: [
       { text: '首页', link: '/' },
       { text: '快速开始', link: '/guide/getting-started' },
       { text: '课程大纲', link: '/guide/curriculum' },
-      { text: '开始学习 (L01)', link: '/lessons/lesson01' },
-      {
-        text: 'B站视频课程',
-        link: 'https://www.bilibili.com/video/BV1BnDxBaEdP'
-      }
+      { text: '开始学习 (L01)', link: '/lessons/lesson01' }
     ],
 
     sidebar,
 
     outline: {
       level: [2, 3],
-      label: '本页 Demo 目录'
+      label: '本页导航'
     },
 
     docFooter: {
@@ -53,8 +55,8 @@ export default defineConfig({
       options: {
         translations: {
           button: {
-            buttonText: '搜索课程或知识点',
-            buttonAriaLabel: '搜索课程或知识点'
+            buttonText: '搜索课程或 API...',
+            buttonAriaLabel: '搜索课程或 API'
           },
           modal: {
             noResultsText: '没有找到相关内容',
@@ -79,7 +81,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: '基于 VitePress 构建 · 专为 LangChain 初学者整理的拆分式代码学习站',
+      message: 'LangChain 互动式代码学习站 · 27 节实战课程 · 154 个独立可运行 Demo',
       copyright: 'sunyuhang233/langchain_course'
     }
   }

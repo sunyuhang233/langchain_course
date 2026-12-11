@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 25：ACP 与 MCP 协议
 
-<Badge type="tip" text="第六阶段：Deep Agents 框架" /> <Badge type="info" text="模块 7.1 & 7.2" /> <Badge type="info" text="共 6 个独立 Demo" />
+<LessonHeader slug="lesson25" stage="第六阶段：Deep Agents 框架" module-code="7.1 &amp; 7.2" difficulty="架构" duration="约 40 分钟" :demo-count="6" source-file="lesson25_deepagents_acp_mcp.py" prerequisite="L24 记忆与权限控制" prerequisite-link="/lessons/lesson24" :apis="[&quot;MCP (Model Context Protocol)&quot;, &quot;ACP (Agent Client Protocol)&quot;, &quot;stdio / HTTP Transport&quot;, &quot;Multimodal&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握 ACP（Agent Client Protocol）和 MCP（Model Context Protocol）的核心概念与集成方法
+## 核心概念导读
+
+生态互联的时代，不需要为每个外部服务重复造工具轮子！本课详解两大开放协议：**MCP**（让 Agent 标准化接入任意外部数据源和工具服务器，含本仓库自带的 `mcp_server_stdio.py` / `mcp_server_http.py`）与 **ACP**（标准化 Agent 客户端通信协议），并展示工具拦截器与多模态输入实践。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握 ACP（Agent Client Protocol）和 MCP（Model Context Protocol）的核心概念与集成方法
 
 **核心知识点**：
 - ACP 协议：将 Deep Agents 暴露给 IDE/编辑器
@@ -19,9 +23,19 @@ outline: [2, 3]
 - 工具拦截器与状态管理
 :::
 
-> 原始完整文件：`lesson25_deepagents_acp_mcp.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+Deep Agent ◀── MCP Client ──▶ MCP Server (stdio / HTTP)
+     │                              ├── 本地文件 / 计算器工具
+     │                              └── 第三方 API / 搜索服务
+     ▼
+ACP Server ◀── 标准化协议 ──▶ IDE / 外部客户端
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson25_deepagents_acp_mcp.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -151,3 +165,12 @@ python demos/lesson25/example_6.py
 ```
 
 <<< @/../demos/lesson25/example_6.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 使用 HTTP 模式 MCP Server 时，请先在另一个终端启动 `python mcp_server_http.py`，再运行客户端 Demo。
+- stdio 模式的 MCP Server 绝对不要在服务端代码里随意 `print()` 调试日志到 stdout，否则会破坏 JSON-RPC 通信协议（日志应打到 stderr）。
+:::
+
+<LessonChecklist slug="lesson25" :items="[&quot;理解 MCP 的 Client-Server 架构以及 `stdio` 与 `HTTP/SSE` 两种传输方式的区别&quot;, &quot;能成功运行本仓库自带的 MCP Server 并让 Agent 动态发现和调用远端工具&quot;, &quot;了解 ACP 协议在 Agent 与外部客户端（如 IDE）解耦中的作用&quot;]" challenge="在 `mcp_server_stdio.py` 中新增一个自定义工具函数，不改动 Agent 业务提示词，直接运行客户端验证 Agent 是否自动发现并调用它。" />

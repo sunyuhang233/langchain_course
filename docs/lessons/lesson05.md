@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 05：Agent 基础
 
-<Badge type="tip" text="第二阶段：LangChain 核心应用" /> <Badge type="info" text="模块 2.1" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson05" stage="第二阶段：LangChain 核心应用" module-code="2.1" difficulty="实战" duration="约 30 分钟" :demo-count="5" source-file="lesson05_agent_basics.py" prerequisite="L04 提示词与中间件" prerequisite-link="/lessons/lesson04" :apis="[&quot;create_agent&quot;, &quot;ReAct&quot;, &quot;response_format&quot;, &quot;AgentState&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握 Agent 架构和 create_agent API
+## 核心概念导读
+
+正式进入 LangChain 核心应用阶段！本课系统剖析 Agent 的核心工作循环——ReAct（Reason + Act），带你理解 Agent 如何自主拆解任务、决定何时调用工具、何时停止循环，以及如何在 Agent 中管理结构化输出与自定义状态。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握 Agent 架构和 create_agent API
 
 **核心知识点**：
 - Agent 概念与架构
@@ -19,9 +23,20 @@ outline: [2, 3]
 - 工具调用（Tool Calls）机制详解
 :::
 
-> 原始完整文件：`lesson05_agent_basics.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+Thought (推理下一步) ─▶ Action (调用工具) ─▶ Observation (观察结果)
+        ▲                                              │
+        └──────────── 信息不足？继续下一轮循环 ──────────┘
+                               │ 达成目标
+                               ▼
+                        Final Answer
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson05_agent_basics.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -129,3 +144,12 @@ python demos/lesson05/example_5.py
 ```
 
 <<< @/../demos/lesson05/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- Agent 陷入死循环反复调用同一个工具：通常是工具返回信息太模糊或系统提示词缺少“何时停止”的明确约束，建议设置 `recursion_limit`。
+- 简单确定性流程（固定 A -> B -> C）不要硬上 Agent，直接写普通链或代码更稳定、更省 Token。
+:::
+
+<LessonChecklist slug="lesson05" :items="[&quot;能用自己的话解释 ReAct 循环的三个关键步骤&quot;, &quot;掌握 `create_agent` 的核心参数（model、tools、system_prompt、response_format）&quot;, &quot;知道如何通过自定义状态字段在 Agent 执行过程中传递业务信息&quot;]" challenge="为本课的 Agent 设置一个清晰的 `response_format` 结构，要求它在完成多步工具查询后，同时输出“结论”和“参考来源列表”。" />

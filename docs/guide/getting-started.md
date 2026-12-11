@@ -57,7 +57,7 @@ python demos/lesson01/example_1.py
 python demos/lesson01/example_2.py
 ```
 
-原始文件（如 `lesson01_environment_and_quickstart.py`）也完整保留在仓库根目录，方便对照 B 站视频源码。
+原始文件（如 `lesson01_environment_and_quickstart.py`）也完整保留在仓库根目录，方便对照完整上下文阅读。
 
 ## 5. 本地预览与更新本学习网站
 

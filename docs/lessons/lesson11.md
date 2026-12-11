@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 11：LangGraph 基础
 
-<Badge type="tip" text="第四阶段：LangGraph 深度掌握" /> <Badge type="info" text="模块 4.1" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson11" stage="第四阶段：LangGraph 深度掌握" module-code="4.1" difficulty="进阶" duration="约 35 分钟" :demo-count="5" source-file="lesson11_langgraph_basics.py" prerequisite="L09 短期记忆" prerequisite-link="/lessons/lesson09" :apis="[&quot;StateGraph&quot;, &quot;START&quot;, &quot;END&quot;, &quot;add_node&quot;, &quot;add_edge&quot;, &quot;add_conditional_edges&quot;, &quot;TypedDict&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握 LangGraph 图 API 的核心概念
+## 核心概念导读
+
+当你不再满足于黑盒式的 `create_agent`，就需要 LangGraph 来精准掌控每一步执行流。本课从零构建状态图（StateGraph）：定义全局共享 State、编写 Node 节点函数、用普通边和条件边编排分支与循环。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握 LangGraph 图 API 的核心概念
 
 **核心知识点**：
 - 节点（Nodes）与边（Edges）
@@ -21,9 +25,22 @@ outline: [2, 3]
 - MessagesState 内置结构
 :::
 
-> 原始完整文件：`lesson11_langgraph_basics.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+START ─▶ [Node A: 意图识别]
+              │ (Conditional Edge)
+      ┌───────┴───────┐
+      ▼               ▼
+[Node B: 查库]   [Node C: 直接回答]
+      └───────┬───────┘
+              ▼
+             END
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson11_langgraph_basics.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -129,3 +146,12 @@ python demos/lesson11/example_5.py
 ```
 
 <<< @/../demos/lesson11/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- Node 函数只需返回**需要更新的字段字典**，而不是覆盖整个 State；列表字段若想追加而非覆盖，必须使用 `Annotated[list, add_messages]` 或 `operator.add` Reducer。
+- 编写循环边时务必保证条件边存在通往 `END` 的退出路径，防止无限循环。
+:::
+
+<LessonChecklist slug="lesson11" :items="[&quot;理解 LangGraph 的三大核心要素：State（状态）、Node（节点）、Edge（边）&quot;, &quot;掌握 Reducer（如 `add_messages`）如何合并节点返回的状态增量&quot;, &quot;能独立用 `add_conditional_edges` 实现条件分支与循环回退&quot;]" challenge="在 `StateGraph` 中加一个计数器字段 `attempts`，当校验节点判定输出不合格时自动回退重试，最多重试 2 次后强制结束。" />

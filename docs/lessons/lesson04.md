@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 04：提示词与中间件
 
-<Badge type="tip" text="第一阶段：基础入门" /> <Badge type="info" text="模块 1.4" /> <Badge type="info" text="共 6 个独立 Demo" />
+<LessonHeader slug="lesson04" stage="第一阶段：基础入门" module-code="1.4" difficulty="入门" duration="约 35 分钟" :demo-count="6" source-file="lesson04_prompts_and_middleware.py" prerequisite="L03 工具高级用法" prerequisite-link="/lessons/lesson03" :apis="[&quot;ChatPromptTemplate&quot;, &quot;dynamic_prompt&quot;, &quot;before_model&quot;, &quot;after_model&quot;, &quot;wrap_tool_call&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握提示词设计和中间件系统
+## 核心概念导读
+
+当系统越来越复杂，硬编码一段 System Prompt 很快会失控。本课介绍动态提示词模板与 LangChain 中间件（Middleware）机制，让你能够在模型调用前后、工具执行前后插入统一逻辑（如权限校验、敏感词过滤、日志审计、动态切换人设或模型）。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握提示词设计和中间件系统
 
 **核心知识点**：
 - 静态提示词模板
@@ -19,9 +23,19 @@ outline: [2, 3]
 - wrap_model_call 和 wrap_tool_call
 :::
 
-> 原始完整文件：`lesson04_prompts_and_middleware.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+输入请求 ─▶ [before_model 钩子] ─▶ LLM 调用 ─▶ [after_model 钩子]
+                                       │
+                                 [wrap_tool_call 拦截]
+                                       ▼
+                                   工具执行与审计
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson04_prompts_and_middleware.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -146,3 +160,12 @@ python demos/lesson04/example_6.py
 ```
 
 <<< @/../demos/lesson04/example_6.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 多个 Middleware 同时挂载时，执行顺序与注册顺序强相关：前置钩子正序执行，后置钩子通常逆序包回。
+- 动态提示词里尽量避免塞入过长且无结构的原始数据，否则会迅速挤占上下文窗口并稀释核心指令权重。
+:::
+
+<LessonChecklist slug="lesson04" :items="[&quot;能根据用户角色或运行时状态动态生成 System Prompt&quot;, &quot;理解 Middleware 的洋葱模型与 `before_model` / `after_model` 的触发时机&quot;, &quot;知道如何用中间件做统一的日志记录、限流或内容合规审查&quot;]" challenge="编写一个自定义 Middleware：在每次调用模型前打印当前消息条数，并在模型返回后统计耗时（毫秒）。" />

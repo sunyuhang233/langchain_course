@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 24：记忆与权限控制
 
-<Badge type="tip" text="第六阶段：Deep Agents 框架" /> <Badge type="info" text="模块 6.5" /> <Badge type="info" text="共 6 个独立 Demo" />
+<LessonHeader slug="lesson24" stage="第六阶段：Deep Agents 框架" module-code="6.5" difficulty="架构" duration="约 40 分钟" :demo-count="6" source-file="lesson24_deepagents_memory.py" prerequisite="L23 技能系统 (Skills)" prerequisite-link="/lessons/lesson23" :apis="[&quot;memory&quot;, &quot;AGENTS.md&quot;, &quot;interrupt_on&quot;, &quot;permissions&quot;, &quot;HITL&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握 Deep Agents 的记忆系统、权限控制和人类介入机制，构建生产级 Agent
+## 核心概念导读
+
+给 Deep Agent 赋予读写文件和执行命令的能力后，**记忆持久化**与**安全权限护栏**就成了上线前的必修课。本课详解 `memory` 长期指令文件加载、细粒度 `permissions` 权限控制，以及对高危工具配置 `interrupt_on` 强制人工确认。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握 Deep Agents 的记忆系统、权限控制和人类介入机制，构建生产级 Agent
 
 **核心知识点**：
 - FilesystemPermission 文件系统权限控制
@@ -21,9 +25,21 @@ outline: [2, 3]
 - 综合实战：生产级 Agent 系统
 :::
 
-> 原始完整文件：`lesson24_deepagents_memory.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+Agent 发起敏感操作 (write_file / delete / execute)
+               │
+               ▼
+     [permissions 策略检查] ──(拒绝)──▶ 拦截并返回无权限
+               │ (需审批: interrupt_on)
+               ▼
+       暂停等待人工批准 ─▶ 允许后放行执行
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson24_deepagents_memory.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -164,3 +180,12 @@ python demos/lesson24/example_6.py
 ```
 
 <<< @/../demos/lesson24/example_6.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 切勿对生产环境的写/删/执行工具放开无审批自动执行；至少对破坏性操作配置 `interrupt_on`。
+- 记忆文件（如 `AGENTS.md`）建议保持精炼，避免把过时或互相冲突的规则堆在一起。
+:::
+
+<LessonChecklist slug="lesson24" :items="[&quot;掌握为 Deep Agent 挂载长期记忆文件与用户偏好存储的方法&quot;, &quot;理解 `interrupt_on` 如何对指定工具触发人工介入审批（HITL）&quot;, &quot;能为不同角色配置最小权限原则（Least Privilege）的访问控制&quot;]" challenge="为 `write_file` 工具开启 `interrupt_on` 审批拦截，测试当人工选择“拒绝”时 Agent 是否能优雅解释而不会崩溃。" />

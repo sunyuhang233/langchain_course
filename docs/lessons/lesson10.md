@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 10：长期记忆
 
-<Badge type="tip" text="第三阶段：记忆系统" /> <Badge type="info" text="模块 3.2" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson10" stage="第三阶段：记忆系统" module-code="3.2" difficulty="进阶" duration="约 35 分钟" :demo-count="5" source-file="lesson10_long_term_memory.py" prerequisite="L09 短期记忆" prerequisite-link="/lessons/lesson09" :apis="[&quot;InMemoryStore&quot;, &quot;namespace&quot;, &quot;put&quot;, &quot;search&quot;, &quot;Semantic Memory&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握跨会话的长期记忆实现
+## 核心概念导读
+
+短期记忆只在单次会话有效，而长期记忆能让 Agent 跨天、跨会话记住用户的偏好、身份与历史经验。本课基于 LangGraph Store，深入讲解语义记忆、情景记忆、程序性记忆以及 Profile（单一画像）vs Collection（集合条目）两种建模方式。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握跨会话的长期记忆实现
 
 **核心知识点**：
 - 持久化存储
@@ -18,9 +22,18 @@ outline: [2, 3]
 - Profile vs Collection 模式
 :::
 
-> 原始完整文件：`lesson10_long_term_memory.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+会话 A：用户说“我喜欢用 Python 且偏好简洁回复”
+      │  提取长期记忆并写入 Store(namespace=(user_id, 'memories'))
+      ▼
+会话 B（全新 thread_id）：检索 Store 注入上下文 ─▶ 个性化回答
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson10_long_term_memory.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -124,3 +137,12 @@ python demos/lesson10/example_5.py
 ```
 
 <<< @/../demos/lesson10/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- `namespace` 设计要有清晰层级（如 `(tenant_id, user_id, 'profile')`），避免不同用户的长期记忆混在一起造成隐私泄露。
+- 热路径（同步）写记忆会增加响应延迟，生产环境对非实时记忆建议放到后台异步更新。
+:::
+
+<LessonChecklist slug="lesson10" :items="[&quot;理解短期记忆（Checkpointer）与长期记忆（Store）的本质区别&quot;, &quot;掌握 `store.put()`、`store.get()` 和 `store.search()` 的命名空间用法&quot;, &quot;能区分 Profile（结构化画像）和 Collection（事实清单）两种记忆存储策略&quot;]" challenge="模拟开启两个完全不同的 `thread_id`，在第一个会话告诉 Agent 你的职业和偏好，在第二个会话验证它是否主动记住并应用。" />

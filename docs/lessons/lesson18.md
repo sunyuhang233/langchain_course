@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 18：多代理工具系统
 
-<Badge type="tip" text="第五阶段：多代理系统" /> <Badge type="info" text="模块 5.4" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson18" stage="第五阶段：多代理系统" module-code="5.4" difficulty="架构" duration="约 35 分钟" :demo-count="5" source-file="lesson18_multi_agent_tools.py" prerequisite="L17 路由器 (Router)" prerequisite-link="/lessons/lesson17" :apis="[&quot;Progressive Disclosure&quot;, &quot;Dynamic Tools&quot;, &quot;Skill Loading&quot;, &quot;On-demand Context&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握技能系统的设计与实现
+## 核心概念导读
+
+如果一个 Agent 拥有 50 个业务技能，一开始就把全部说明书塞进 System Prompt，不仅烧钱还会严重分散注意力。本课介绍**渐进式技能加载（Progressive Disclosure）**：平时只暴露轻量技能目录，按需动态加载详细 SOP 和专用工具。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握技能系统的设计与实现
 
 **核心知识点**：
 - 基础技能定义与注册
@@ -19,9 +23,18 @@ outline: [2, 3]
 - 综合实战：全能助手
 :::
 
-> 原始完整文件：`lesson18_multi_agent_tools.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+初始状态：仅加载轻量技能索引（名称 + 一句话简介）
+      │
+      ▼  用户提出特定领域需求
+按需调用 load_skill(name) ─▶ 注入该技能完整规范与专用上下文
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson18_multi_agent_tools.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -125,3 +138,12 @@ python demos/lesson18/example_5.py
 ```
 
 <<< @/../demos/lesson18/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 技能目录的简介要做到“互斥且清晰”，否则模型在第一步就会选错要加载的技能。
+- 动态加载进来的大段技能说明在任务结束后可考虑裁剪，避免污染后续无关对话。
+:::
+
+<LessonChecklist slug="lesson18" :items="[&quot;理解渐进式披露（Progressive Disclosure）如何解决上下文膨胀问题&quot;, &quot;掌握按需加载技能说明与工具上下文的实现套路&quot;, &quot;能在大型 SQL/运维助理场景中合理划分技能模块&quot;]" challenge="仿照示例新增一个 `data_cleaning` 技能，包含专属规范说明，验证 Agent 仅在提到“数据清洗”时才触发加载。" />

@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 14：LangGraph 实战
 
-<Badge type="tip" text="第四阶段：LangGraph 深度掌握" /> <Badge type="info" text="模块 4.4" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson14" stage="第四阶段：LangGraph 深度掌握" module-code="4.4" difficulty="实战" duration="约 45 分钟" :demo-count="5" source-file="lesson14_langgraph_practice.py" prerequisite="L13 持久化与流式输出" prerequisite-link="/lessons/lesson13" :apis="[&quot;StateGraph&quot;, &quot;Agentic RAG&quot;, &quot;SQL Graph&quot;, &quot;Self-Correction&quot;]" />
 
-::: tip 本课学习目标
-**目标**：通过实战项目掌握 LangGraph 的高级应用
+## 核心概念导读
+
+综合检验前 13 课的所学！本课不再依赖封装好的高层 Agent，而是用纯 LangGraph 亲手搭建两个生产级实战项目：**可控自修正 RAG 系统**（支持相关性评分与问题重写）和**带人工校验的自定义 SQL 工作流**。
+
+::: tip 本课学习目标与知识点
+**学习目标**：通过实战项目掌握 LangGraph 的高级应用
 
 **核心知识点**：
 - 自定义 SQL Agent
@@ -19,9 +23,17 @@ outline: [2, 3]
 - 生产级实现模式
 :::
 
-> 原始完整文件：`lesson14_langgraph_practice.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+用户提问 ─▶ 检索文档 ─▶ 相关性评分
+                         ├── 相关 ──▶ 生成回答 ─▶ END
+                         └── 不相关 ─▶ 改写查询词 ─▶ 重新检索
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson14_langgraph_practice.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -134,3 +146,12 @@ python demos/lesson14/example_5.py
 ```
 
 <<< @/../demos/lesson14/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 在自修正 RAG（检索 -> 评分 -> 重写查询）中，务必加入 `retry_count` 上限，避免知识库本身没有答案时陷入死循环。
+- 把每个核心步骤（检索、评分、生成）拆成独立节点，便于通过 Langfuse 或本地日志定位到底是召回差还是生成差。
+:::
+
+<LessonChecklist slug="lesson14" :items="[&quot;能用 LangGraph 手写完整的检索-评分-重写-生成闭环 RAG 流程&quot;, &quot;理解相比 `create_agent`，用 LangGraph 手写流程在可控性和可观测性上的优势&quot;, &quot;能够独立调试图状态在各个节点间的流转数据&quot;]" challenge="在自修正 RAG 图中增加一个“幻觉检查”节点：若生成的回答超出检索片段范围，自动附带免责提示。" />

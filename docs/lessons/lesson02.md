@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 02：模型与消息
 
-<Badge type="tip" text="第一阶段：基础入门" /> <Badge type="info" text="模块 1.2" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson02" stage="第一阶段：基础入门" module-code="1.2" difficulty="入门" duration="约 30 分钟" :demo-count="5" source-file="lesson02_models_and_messages.py" prerequisite="L01 环境搭建与快速入门" prerequisite-link="/lessons/lesson01" :apis="[&quot;init_chat_model&quot;, &quot;with_structured_output&quot;, &quot;bind_tools&quot;, &quot;BaseModel&quot;, &quot;stream&quot;]" />
 
-::: tip 本课学习目标
-**目标**：深入掌握模型配置、消息类型、结构化输出和流式输出
+## 核心概念导读
+
+在真实工程中，大模型不仅要“会聊天”，更要能稳定输出 JSON 结构给下游代码消费。本课深入拆解 Chat Model 的底层消息协议、流式输出（Streaming）、基于 Pydantic 的结构化输出，以及模型原生 Tool Calling 机制。
+
+::: tip 本课学习目标与知识点
+**学习目标**：深入掌握模型配置、消息类型、结构化输出和流式输出
 
 **核心知识点**：
 - 模型参数配置（temperature、max_tokens 等）
@@ -19,9 +23,21 @@ outline: [2, 3]
 - 工具调用基础（Tool Calling）
 :::
 
-> 原始完整文件：`lesson02_models_and_messages.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+[SystemMessage, HumanMessage, ...]
+               │
+               ▼
+     ChatModel.invoke / stream
+      ├── 普通文本 ──▶ AIMessage.content
+      ├── with_structured_output(Schema) ──▶ Pydantic 对象
+      └── bind_tools([fn]) ──▶ AIMessage.tool_calls
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson02_models_and_messages.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -129,3 +145,13 @@ python demos/lesson02/example_5.py
 ```
 
 <<< @/../demos/lesson02/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 使用 `with_structured_output` 时，务必给 Pydantic 字段写明 `Field(description=...)`，否则模型容易填错字段语义或格式。
+- `bind_tools` 只是把工具声明发给模型，模型返回的 `tool_calls` 只是“调用意图”，并不会自动执行函数（自动执行循环由 Agent 负责）。
+- 不同模型厂商对 `temperature`、流式 tool_calls 的支持略有差异，切换模型时建议先跑一遍最小 Demo 验证。
+:::
+
+<LessonChecklist slug="lesson02" :items="[&quot;能够用 Pydantic `BaseModel` 约束模型输出严格的业务数据结构&quot;, &quot;理解 `bind_tools` 与 `create_agent` 的区别：一个是单次决策，一个是循环执行&quot;, &quot;掌握 `stream()` 流式输出并能实时打印 token 片段&quot;]" challenge="改造结构化输出示例，定义一个 `BookReview(title, rating, pros, cons)` 模型，让 LLM 分析一段书评并返回强类型 Python 对象。" />

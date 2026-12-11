@@ -1,6 +1,8 @@
 # LangChain 系统性自学课程
 
-> 从零基础到精通：构建 AI Agent、RAG 系统、多代理协作与深度研究工具。bilibili视频地址：https://www.bilibili.com/video/BV1BnDxBaEdP
+> 27 节实战课程 · 154 个独立可运行 Demo：系统构建 AI Agent、RAG 检索增强、LangGraph 状态工作流、多代理协作与 Deep Agents 应用。
+
+📖 **在线互动学习站**：[https://sunyuhang233.github.io/langchain_course/](https://sunyuhang233.github.io/langchain_course/)
 
 ## 📚 课程概述
 

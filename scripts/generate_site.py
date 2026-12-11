@@ -10,11 +10,14 @@
 from __future__ import annotations
 
 import ast
+import html
 import json
 import os
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from lesson_guides import LESSON_GUIDES
 
 ROOT = Path(__file__).resolve().parent.parent
 DEMOS_DIR = ROOT / "demos"
@@ -383,7 +386,43 @@ def process_lesson(lesson_path: Path) -> LessonInfo:
     )
 
 
+def vue_attr_str(val: str) -> str:
+    return html.escape(val, quote=True)
+
+
+def vue_attr_json(val: object) -> str:
+    return html.escape(json.dumps(val, ensure_ascii=False), quote=True)
+
+
 def render_lesson_markdown(lesson: LessonInfo) -> str:
+    guide = LESSON_GUIDES.get(lesson.number, {})
+    difficulty = guide.get("difficulty", "实战")
+    duration = guide.get("duration", "约 30 分钟")
+    prerequisite = guide.get("prerequisite", "")
+    prerequisite_link = guide.get("prerequisite_link", "")
+    apis = guide.get("apis", [])
+    overview = guide.get("overview", "")
+    flow = guide.get("flow", "")
+    pitfalls = guide.get("pitfalls", [])
+    checklist = guide.get("checklist", [])
+    challenge = guide.get("challenge", "")
+
+    header_props = [
+        f'slug="{vue_attr_str(lesson.slug)}"',
+        f'stage="{vue_attr_str(lesson.stage_title)}"',
+        f'module-code="{vue_attr_str(lesson.module_code)}"',
+        f'difficulty="{vue_attr_str(difficulty)}"',
+        f'duration="{vue_attr_str(duration)}"',
+        f':demo-count="{len(lesson.demos)}"',
+        f'source-file="{vue_attr_str(lesson.source_file)}"',
+    ]
+    if prerequisite:
+        header_props.append(f'prerequisite="{vue_attr_str(prerequisite)}"')
+    if prerequisite_link:
+        header_props.append(f'prerequisite-link="{vue_attr_str(prerequisite_link)}"')
+    if apis:
+        header_props.append(f':apis="{vue_attr_json(apis)}"')
+
     md: list[str] = [
         "---",
         f'title: "Lesson {lesson.number:02d}: {lesson.short_title}"',
@@ -393,38 +432,48 @@ def render_lesson_markdown(lesson: LessonInfo) -> str:
         "",
         f"# Lesson {lesson.number:02d}：{lesson.short_title}",
         "",
-        f"<Badge type=\"tip\" text=\"{lesson.stage_title}\" /> "
-        + (f"<Badge type=\"info\" text=\"模块 {lesson.module_code}\" /> " if lesson.module_code else "")
-        + f"<Badge type=\"info\" text=\"共 {len(lesson.demos)} 个独立 Demo\" />",
+        f"<LessonHeader {' '.join(header_props)} />",
         "",
     ]
 
-    # 课程目标卡片
-    if lesson.goal or lesson.points:
-        md.append("::: tip 本课学习目标")
-        if lesson.goal:
-            md.append(f"**目标**：{lesson.goal}")
-            md.append("")
-        if lesson.points:
-            md.append("**核心知识点**：")
-            for pt in lesson.points:
-                md.append(f"- {pt}")
-        md.append(":::")
+    # 核心概念导读 + 学习目标
+    if overview or lesson.goal or lesson.points:
+        md.append("## 核心概念导读")
         md.append("")
+        if overview:
+            md.append(overview)
+            md.append("")
+        if lesson.goal or lesson.points:
+            md.append("::: tip 本课学习目标与知识点")
+            if lesson.goal:
+                md.append(f"**学习目标**：{lesson.goal}")
+                md.append("")
+            if lesson.points:
+                md.append("**核心知识点**：")
+                for pt in lesson.points:
+                    md.append(f"- {pt}")
+            md.append(":::")
+            md.append("")
 
-    # 源文件与运行提示
-    md.append(
-        f"> 原始完整文件：`{lesson.source_file}`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）"
-    )
-    md.append("")
+    # 架构与执行脉络
+    if flow:
+        md.append("## 架构与执行脉络")
+        md.append("")
+        md.append("```text")
+        md.append(flow)
+        md.append("```")
+        md.append("")
 
     # Demo 速览导航表
     md.append("## 本课 Demo 列表")
     md.append("")
+    md.append(
+        f"> 原始完整文件 `{lesson.source_file}` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。"
+    )
+    md.append("")
     md.append("| 序号 | 示例主题 | 学习目标 | 单独运行命令 |")
     md.append("| :--- | :--- | :--- | :--- |")
     for d in lesson.demos:
-        # VitePress 标题锚点简单用中文/数字，直接列出标题和命令即可
         goal_cell = sanitize_md_table_cell(d.goal or "见下方代码与注释")
         title_cell = sanitize_md_table_cell(d.title)
         md.append(f"| {d.index} | **{title_cell}** | {goal_cell} | `python {d.rel_demo_path}` |")
@@ -462,6 +511,27 @@ def render_lesson_markdown(lesson: LessonInfo) -> str:
         md.append("本课 `example_7` / `example_8` 使用了自定义沙箱后端模块 `lesson21_OpenSandboxBackend.py`，完整源码如下：")
         md.append("")
         md.append("<<< @/../lesson21_OpenSandboxBackend.py")
+        md.append("")
+
+    # 常见踩坑与排错指南
+    if pitfalls:
+        md.append("## 常见踩坑与排错指南")
+        md.append("")
+        md.append("::: warning 实战避坑提示")
+        for pit in pitfalls:
+            md.append(f"- {pit}")
+        md.append(":::")
+        md.append("")
+
+    # 交互式课后自测与微实战挑战
+    if checklist:
+        checklist_props = [
+            f'slug="{vue_attr_str(lesson.slug)}"',
+            f':items="{vue_attr_json(checklist)}"',
+        ]
+        if challenge:
+            checklist_props.append(f'challenge="{vue_attr_str(challenge)}"')
+        md.append(f"<LessonChecklist {' '.join(checklist_props)} />")
         md.append("")
 
     return "\n".join(md)

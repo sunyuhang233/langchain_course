@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 26：Langfuse 可观测性与测试
 
-<Badge type="tip" text="第七阶段：可观测性与测试" /> <Badge type="info" text="模块 7.1 & 7.2 & 7.4" /> <Badge type="info" text="共 8 个独立 Demo" />
+<LessonHeader slug="lesson26" stage="第七阶段：可观测性与测试" module-code="7.1 &amp; 7.2 &amp; 7.4" difficulty="工程化" duration="约 40 分钟" :demo-count="8" source-file="lesson26_langfuse_observability_testing.py" prerequisite="L20 Deep Agents 概述" prerequisite-link="/lessons/lesson20" :apis="[&quot;Langfuse&quot;, &quot;CallbackHandler&quot;, &quot;Trace &amp; Span&quot;, &quot;Prompt Management&quot;, &quot;Evaluation&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握 Langfuse 代码集成、UI 分析、测试策略、评估系统与生产部署
+## 核心概念导读
+
+没有可观测性的 AI 应用上线就是“盲人摸象”。本课围绕开源可观测平台 **Langfuse**，系统实战：全链路 Trace/Span 追踪、Token 成本与延迟监控、Prompt 云端版本管理，以及基于数据集的自动化回归评估（Eval）。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握 Langfuse 代码集成、UI 分析、测试策略、评估系统与生产部署
 
 **核心知识点**：
 - Langfuse CallbackHandler 注入与自动追踪
@@ -24,9 +28,18 @@ outline: [2, 3]
 - LangSmith vs LangFuse：监控工具选择
 :::
 
-> 原始完整文件：`lesson26_langfuse_observability_testing.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+Agent 运行 ─▶ CallbackHandler 自动采集 Trace / Span / Token / Cost
+                                      │
+                                      ▼
+              Langfuse 控制台 ─▶ 定位慢节点 / 坏回答 ─▶ 数据集回归评测
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson26_langfuse_observability_testing.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -207,3 +220,12 @@ python demos/lesson26/example_8.py
 ```
 
 <<< @/../demos/lesson26/example_8.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 在短生命周期脚本中运行完 Langfuse 回调后，记得调用 `langfuse.flush()`，避免进程退出太快导致最后几条 Trace 还没发出去。
+- 不要把未脱敏的用户敏感信息直接原样上报到第三方云端监控，生产环境建议私有化部署 Langfuse 或先做脱敏处理。
+:::
+
+<LessonChecklist slug="lesson26" :items="[&quot;能在 Langfuse 界面读懂一次复杂 Agent 调用的 Trace 树、每步耗时与 Token 消耗&quot;, &quot;掌握将 Prompt 从代码解耦到 Langfuse 进行版本管理的方法&quot;, &quot;理解构建黄金测试集（Dataset）与自动化评估指标对迭代 Agent 的价值&quot;]" challenge="用 Langfuse 对比同一任务在两个不同 Prompt 版本下的输出质量和 Token 消耗，记录下你的优化结论。" />

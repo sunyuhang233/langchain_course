@@ -6,19 +6,35 @@ outline: [2, 3]
 
 # Lesson 22：子代理系统
 
-<Badge type="tip" text="第六阶段：Deep Agents 框架" /> <Badge type="info" text="模块 6.2" /> <Badge type="info" text="共 4 个独立 Demo" />
+<LessonHeader slug="lesson22" stage="第六阶段：Deep Agents 框架" module-code="6.2" difficulty="架构" duration="约 35 分钟" :demo-count="4" source-file="lesson22_deepagents_subagents.py" prerequisite="L21 Backend 存储后端" prerequisite-link="/lessons/lesson21" :apis="[&quot;subagents&quot;, &quot;task tool&quot;, &quot;Context Isolation&quot;, &quot;create_deep_agent&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握 subagents 配置方法，实现上下文隔离和专业化代理
+## 核心概念导读
+
+长任务最怕上下文爆炸。Deep Agents 通过 **Subagents 子代理系统**，让主代理把“深度搜索”“代码审查”“数据清洗”等重活委托给拥有独立上下文窗口的子代理执行，子代理干完活只把精炼结论汇报回来，主上下文始终清爽。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握 subagents 配置方法，实现上下文隔离和专业化代理
 
 **核心知识点**：
 - Subagents 配置详解（字典方式和 CompiledSubAgent）
 - 通用子代理（general-purpose subagent）
 :::
 
-> 原始完整文件：`lesson22_deepagents_subagents.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+主 Deep Agent (保持干净的全局规划上下文)
+      │ 调用 task(subagent='researcher', prompt=...)
+      ▼
+子代理独立上下文（疯狂搜索/读 20 篇资料/试错）
+      │ 只返回 300 字精炼摘要
+      ▼
+主 Deep Agent 汇总决策
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson22_deepagents_subagents.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -102,3 +118,12 @@ python demos/lesson22/example_4.py
 ```
 
 <<< @/../demos/lesson22/example_4.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 给子代理分配任务时，Prompt 必须交代清楚“输入背景 + 期望输出格式”，因为子代理默认看不到主代理的完整聊天历史。
+- 子代理可以配置不同模型（如主代理用强推理模型，子代理用快速低价模型），大幅优化成本与速度。
+:::
+
+<LessonChecklist slug="lesson22" :items="[&quot;理解 Deep Agents 中“预定义 subagents”与“通用临时 task 委托”的区别&quot;, &quot;明白子代理机制如何实现上下文隔离（Context Isolation）&quot;, &quot;掌握为主代理和子代理分配不同模型与专属工具集的配置方法&quot;]" challenge="定义两个子代理：`code_writer` 和 `code_reviewer`，让主代理先委托写一段工具代码，再把结果交给 reviewer 审查并输出最终版。" />

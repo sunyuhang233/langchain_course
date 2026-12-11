@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 08：上下文工程
 
-<Badge type="tip" text="第二阶段：LangChain 核心应用" /> <Badge type="info" text="模块 2.5" /> <Badge type="info" text="共 7 个独立 Demo" />
+<LessonHeader slug="lesson08" stage="第二阶段：LangChain 核心应用" module-code="2.5" difficulty="实战" duration="约 40 分钟" :demo-count="7" source-file="lesson08_context_engineering.py" prerequisite="L04 提示词与中间件" prerequisite-link="/lessons/lesson04" :apis="[&quot;Runtime&quot;, &quot;context_schema&quot;, &quot;ToolRuntime&quot;, &quot;InMemoryStore&quot;, &quot;State&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握上下文工程的核心概念和实践
+## 核心概念导读
+
+Context Engineering（上下文工程）是决定复杂 Agent 成败的关键能力：在恰当的时机，把恰当的信息精准喂给模型。本课系统梳理三类上下文：不可变的静态运行时上下文、随轮次变化的动态 State，以及跨会话持久化的 Store。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握上下文工程的核心概念和实践
 
 **核心知识点**：
 - 静态运行时上下文
@@ -20,9 +24,17 @@ outline: [2, 3]
 - Store API 详解
 :::
 
-> 原始完整文件：`lesson08_context_engineering.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+┌─ 静态上下文 (Runtime Context)：user_id / 租户配置 / 权限（单次运行不变）
+├─ 动态状态 (Agent State)：对话消息 / 中间变量（随节点推进更新）
+└─ 持久存储 (Store)：用户画像 / 历史偏好（跨线程长期保留）
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson08_context_engineering.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -167,3 +179,12 @@ python demos/lesson08/example_7.py
 ```
 
 <<< @/../demos/lesson08/example_7.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 不要把所有数据都塞进 State：State 会随 Checkpointer 序列化持久化，数据库连接、不可序列化对象应放在 Runtime Context 中。
+- 在工具函数里读取上下文时，注意区分普通模型入参和运行时注入参数，避免把内部 ID 暴露给模型瞎编。
+:::
+
+<LessonChecklist slug="lesson08" :items="[&quot;能区分静态上下文（Context）、动态状态（State）与长期存储（Store）的生命周期&quot;, &quot;掌握通过 `context_schema` 传递租户/用户身份信息给 Prompt 和 Tool&quot;, &quot;理解上下文裁剪与按需注入对降低 Token 成本的作用&quot;]" challenge="为同一个 Agent 分别传入“新手用户”和“资深工程师”两种 Runtime Context，验证它是否自动切换回复深度和可用工具。" />

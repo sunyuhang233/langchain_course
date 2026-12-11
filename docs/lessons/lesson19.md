@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 19：自定义工作流
 
-<Badge type="tip" text="第五阶段：多代理系统" /> <Badge type="info" text="模块 5.5" /> <Badge type="info" text="共 6 个独立 Demo" />
+<LessonHeader slug="lesson19" stage="第五阶段：多代理系统" module-code="5.5" difficulty="架构" duration="约 40 分钟" :demo-count="6" source-file="lesson19_multi_agent_workflow.py" prerequisite="L18 多代理工具系统" prerequisite-link="/lessons/lesson18" :apis="[&quot;Hybrid Workflow&quot;, &quot;Deterministic + Agentic&quot;, &quot;StateGraph&quot;, &quot;Approval Gate&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握复杂业务流程的设计与实现
+## 核心概念导读
+
+真实企业系统极少是“纯自由发挥的 Agent”，也极少是“纯写死的脚本”，而是**确定性工作流 + 局部智能代理**的混合体。本课教你如何把固定业务规则（审批、校验、格式转换）用代码锁死，只在需要推理和泛化的节点嵌入 Agent。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握复杂业务流程的设计与实现
 
 **核心知识点**：
 - 代理与自定义流程混合
@@ -19,9 +23,17 @@ outline: [2, 3]
 - 综合实战：数据分析流水线
 :::
 
-> 原始完整文件：`lesson19_multi_agent_workflow.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+[固定规则预处理] ─▶ [智能分析 Agent] ─▶ [确定性合规校验]
+                                              ├── 通过 ─▶ [自动执行]
+                                              └── 异常 ─▶ [人工兜底]
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson19_multi_agent_workflow.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -147,3 +159,12 @@ python demos/lesson19/example_6.py
 ```
 
 <<< @/../demos/lesson19/example_6.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 工程黄金法则：能用确定性 Python 代码 100% 保证的逻辑（金额计算、权限判断、格式校验），绝不交给 LLM 碰运气。
+- 为混合工作流的每个关键边界定义清晰的输入输出契约（TypedDict / Pydantic），便于单元测试。
+:::
+
+<LessonChecklist slug="lesson19" :items="[&quot;能判断业务流程中哪些环节适合用确定性代码，哪些环节适合用 Agent&quot;, &quot;掌握在 LangGraph 中混合编排普通函数节点与 Agent 节点&quot;, &quot;理解如何通过确定性校验网关为 AI 输出兜底&quot;]" challenge="设计一个“内容发布混合流”：Agent 负责生成文案 -&gt; 确定性函数检查字数与违禁词 -&gt; 不通过则打回重写，通过则输出发布 JSON。" />

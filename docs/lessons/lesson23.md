@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 23：技能系统 (Skills)
 
-<Badge type="tip" text="第六阶段：Deep Agents 框架" /> <Badge type="info" text="模块 6.3" /> <Badge type="info" text="共 6 个独立 Demo" />
+<LessonHeader slug="lesson23" stage="第六阶段：Deep Agents 框架" module-code="6.3" difficulty="架构" duration="约 40 分钟" :demo-count="6" source-file="lesson23_deepagents_skills.py" prerequisite="L22 子代理系统" prerequisite-link="/lessons/lesson22" :apis="[&quot;skills&quot;, &quot;SKILL.md&quot;, &quot;Backend + Skills&quot;, &quot;Personalized Assistant&quot;]" />
 
-::: tip 本课学习目标
-**目标**：深入掌握 Skills 系统，包括 SKILL.md 格式、渐进式披露机制、技能加载和实战应用
+## 核心概念导读
+
+Skills（技能系统）是把团队 SOP、领域最佳实践、模板和脚本打包成标准化目录（`SKILL.md`）的现代范式。本课结合本仓库 `skills/` 目录实战演练 Deep Agents 如何发现、按需读取并执行技能，打造可复用、可扩展的个性化专家助手。
+
+::: tip 本课学习目标与知识点
+**学习目标**：深入掌握 Skills 系统，包括 SKILL.md 格式、渐进式披露机制、技能加载和实战应用
 
 **核心知识点**：
 - Skills 系统核心概念和设计理念
@@ -19,9 +23,18 @@ outline: [2, 3]
 - 实战：创建专业领域技能库
 :::
 
-> 原始完整文件：`lesson23_deepagents_skills.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+skills/<skill-name>/SKILL.md (YAML 元数据 + 详细操作规范)
+               │
+               ▼  启动时扫描轻量元信息
+    命中场景 ─▶ 按需读取 SKILL.md 全文 ─▶ 按规范调用工具交付成果
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson23_deepagents_skills.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -126,3 +139,12 @@ python demos/lesson23/example_6.py
 ```
 
 <<< @/../demos/lesson23/example_6.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- `SKILL.md` 顶部的 `name` 和 `description` 是触发技能的关键路由依据，写明“什么时候用、什么时候不用”能显著减少误触发。
+- 技能目录路径需与 Backend 挂载路径保持一致，否则 Agent 读不到技能正文。
+:::
+
+<LessonChecklist slug="lesson23" :items="[&quot;理解标准 `SKILL.md` 的目录结构与元数据规范&quot;, &quot;掌握将 `skills/` 目录与 Deep Agents Backend 协同挂载的方法&quot;, &quot;能够把日常重复性工作流沉淀为一个可复用的 Skill&quot;]" challenge="在仓库 `skills/` 目录下新建一个你自己的小技能（如 `weekly-report/SKILL.md`），定义周报格式规范并让 Agent 按规范生成一份周报。" />

@@ -2,9 +2,12 @@
 layout: home
 
 hero:
-  name: "LangChain 系统性学习站"
-  text: "27 节课程 · 154 个独立 Demo"
-  tagline: "把每节课的多个示例拆分成独立可运行的脚本，配合代码高亮、知识点卡片与全文搜索，专为初学者打造的交互式学习手册。"
+  name: "LangChain 互动学习站"
+  text: "27 节实战课程 · 154 个独立 Demo"
+  tagline: "将完整课程代码拆分为可单行运行的独立脚本，并配齐概念导读、架构脉络、核心 API 速查、踩坑指南与学习打卡，助你系统构建 AI Agent、RAG、LangGraph 与 Deep Agents 应用。"
+  image:
+    src: /logo.svg
+    alt: LangChain 学习站
   actions:
     - theme: brand
       text: 从 Lesson 01 开始学习
@@ -19,33 +22,22 @@ hero:
 features:
   - icon: 🧩
     title: 154 个独立可运行 Demo
-    details: 原始 lesson01~27.py 完整保留，同时自动拆分到 demos/ 目录，每个示例都可以用一行命令单独运行。
-  - icon: 📚
-    title: 8 大阶段循序渐进
-    details: 从基础模型调用、工具与提示词，到 RAG、SQL Agent、记忆系统、LangGraph、多代理与 Deep Agents。
+    details: 原始 lesson01~27.py 完整保留，同时自动拆分到 demos/ 目录，每个示例都可以用一行命令单独运行验证。
+  - icon: 🧭
+    title: 概念导读与架构脉络
+    details: 不再只看裸代码——每课均补充「为什么学 + 执行流程图 + 核心 API 标签 + 常见踩坑」，建立完整工程心智。
+  - icon: ✅
+    title: 交互式学习进度与自测
+    details: 内置本地进度追踪、课后自测清单与微实战挑战，随时记录已学完课时并一键续学下一节。
   - icon: 🔍
-    title: 全文搜索与行号高亮
-    details: 内置中文全文搜索，随时检索 API 名称（如 create_agent、StateGraph、Command），代码自带行号与一键复制。
+    title: 中文全文与 API 检索
+    details: 按 ⌘K 即可瞬间搜索任意知识点或 API（如 create_agent、StateGraph、Command、MCP），代码自带行号高亮。
   - icon: 🔁
     title: 文档与源码自动同步
-    details: 文档通过 VitePress 直接引用 demos/ 中的真实 Python 文件，修改脚本后网站展示自动保持一致。
-  - icon: 📺
-    title: 配套 B 站视频教程
-    details: 结合 Bilibili 课程视频边看边敲代码，右侧大纲一键定位到本课的任意一个示例。
+    details: 文档直接引用 demos/ 中的真实 Python 文件，运行 npm run sync 即可自动同步脚本拆分与站点文档。
   - icon: 🚀
-    title: GitHub Pages 自动部署
-    details: 内置 GitHub Actions 工作流，每次推送代码自动构建发布，随时随地打开浏览器复习。
+    title: 8 大阶段直达生产工程
+    details: 覆盖基础调用、RAG、SQL Agent、记忆系统、LangGraph、多代理协作、Deep Agents、Langfuse 监控与 UI 部署。
 ---
 
-## 🗺️ 学习路线总览
-
-| 阶段 | 课程范围 | 核心主题 | 入口 |
-| :--- | :--- | :--- | :--- |
-| **第一阶段：基础入门** | Lesson 01 - 04 | 环境搭建、模型与消息、工具高级用法、提示词与中间件 | [进入第一阶段 →](/lessons/lesson01) |
-| **第二阶段：核心应用** | Lesson 05 - 08 | Agent 基础、RAG 系统构建、SQL Agent、上下文工程 | [进入第二阶段 →](/lessons/lesson05) |
-| **第三阶段：记忆系统** | Lesson 09 - 10 | 短期记忆（Thread 级）、长期记忆（跨会话 Store） | [进入第三阶段 →](/lessons/lesson09) |
-| **第四阶段：LangGraph** | Lesson 11 - 14 | StateGraph、子图、时间旅行、HITL 中断、流式与实战 | [进入第四阶段 →](/lessons/lesson11) |
-| **第五阶段：多代理系统** | Lesson 15 - 19 | Subagents、Handoffs 交接、Router 路由、工具与工作流 | [进入第五阶段 →](/lessons/lesson15) |
-| **第六阶段：Deep Agents** | Lesson 20 - 25 | create_deep_agent、Backend 后端、Skills 技能、ACP/MCP | [进入第六阶段 →](/lessons/lesson20) |
-| **第七阶段：观测与测试** | Lesson 26 | Langfuse 回调追踪、Token 监控与评估 | [进入第七阶段 →](/lessons/lesson26) |
-| **第八阶段：部署与 UI** | Lesson 27 | Agent Chat UI 与生产部署 | [进入第八阶段 →](/lessons/lesson27) |
+<HomeDashboard />

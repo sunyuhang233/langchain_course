@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 27：Agent Chat UI 与部署
 
-<Badge type="tip" text="第八阶段：部署与 UI" /> <Badge type="info" text="模块 8" /> <Badge type="info" text="共 5 个独立 Demo" />
+<LessonHeader slug="lesson27" stage="第八阶段：部署与 UI" module-code="8" difficulty="工程化" duration="约 35 分钟" :demo-count="5" source-file="lesson27_final_agent_chat_ui.py" prerequisite="L26 Langfuse 可观测性与测试" prerequisite-link="/lessons/lesson26" :apis="[&quot;Agent Chat UI&quot;, &quot;langgraph.json&quot;, &quot;LangGraph Server&quot;, &quot;Production Deployment&quot;]" />
 
-::: tip 本课学习目标
-**目标**：学习使用 LangChain 官方开源的 Agent 对话界面
+## 核心概念导读
+
+最后一课：把命令行里的 Python 脚本变成真正可交互的产品！本课带你用 LangGraph Server 暴露标准 API，接入官方 **Agent Chat UI** 实现流式对话、工具调用可视化与人工审批交互，并梳理迈向生产部署的完整清单。
+
+::: tip 本课学习目标与知识点
+**学习目标**：学习使用 LangChain 官方开源的 Agent 对话界面
 
 **核心知识点**：
 - LangChain UI 概述与核心特性
@@ -19,9 +23,21 @@ outline: [2, 3]
 - 自定义界面与高级功能
 :::
 
-> 原始完整文件：`lesson27_final_agent_chat_ui.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+Python Agent / LangGraph 图
+        │  langgraph.json 配置导出
+        ▼
+LangGraph Server (本地 / 生产 API)
+        │  SSE 流式接口
+        ▼
+Agent Chat UI (浏览器交互界面 · 工具卡片 · HITL 审批)
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson27_final_agent_chat_ui.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -129,3 +145,12 @@ python demos/lesson27/example_5.py
 ```
 
 <<< @/../demos/lesson27/example_5.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 前端 Agent Chat UI 连接本地服务失败时，优先检查服务端端口、Graph 名称（Assistant ID）以及跨域 CORS 配置。
+- 上线生产前务必核对：API Key 权限隔离、Checkpointer 替换为持久化数据库（如 Postgres）、限流与可观测监控全开启。
+:::
+
+<LessonChecklist slug="lesson27" :items="[&quot;掌握将自己的 Agent/Graph 通过标准服务暴露给前端 UI 的流程&quot;, &quot;能够完成从本地开发调试到可观测、可交互生产部署的闭环认知&quot;, &quot;恭喜完成全部 27 课！现在可以挑选一个真实工作痛点，搭建属于你自己的 AI Agent 产品&quot;]" challenge="把你在前面课程里改造得最满意的一个 Agent（如 RAG、SQL 或 Deep Agent）接入 Agent Chat UI，完成一次端到端浏览器对话演示。" />

@@ -6,10 +6,14 @@ outline: [2, 3]
 
 # Lesson 17：路由器 (Router)
 
-<Badge type="tip" text="第五阶段：多代理系统" /> <Badge type="info" text="模块 5.3" /> <Badge type="info" text="共 6 个独立 Demo" />
+<LessonHeader slug="lesson17" stage="第五阶段：多代理系统" module-code="5.3" difficulty="架构" duration="约 35 分钟" :demo-count="6" source-file="lesson17_multi_agent_router.py" prerequisite="L15 多代理基础" prerequisite-link="/lessons/lesson15" :apis="[&quot;Router&quot;, &quot;Send&quot;, &quot;Parallel Fan-out&quot;, &quot;Structured Routing&quot;]" />
 
-::: tip 本课学习目标
-**目标**：掌握路由器模式与动态路由决策
+## 核心概念导读
+
+面对多源知识库（如 GitHub 文档、Notion、内部 Wiki），全部塞进一次检索既慢又不准。本课学习 **Router（路由器）** 模式：用轻量分类器或结构化输出先判别意图，再精准分发给一个或多个垂直专家并行处理并汇总。
+
+::: tip 本课学习目标与知识点
+**学习目标**：掌握路由器模式与动态路由决策
 
 **核心知识点**：
 - 基础路由器设计与实现
@@ -19,9 +23,17 @@ outline: [2, 3]
 - 智能咨询系统实战
 :::
 
-> 原始完整文件：`lesson17_multi_agent_router.py`（已保留在仓库根目录，下面每个示例均已拆分为可单独运行的独立脚本）
+## 架构与执行脉络
+
+```text
+                 ┌─▶ [代码库专家] ─┐
+用户问题 ─▶ [Router] ─▶ [文档专家]   ─┼─▶ [汇总合成] ─▶ 最终答案
+                 └─▶ [工单专家]   ─┘
+```
 
 ## 本课 Demo 列表
+
+> 原始完整文件 `lesson17_multi_agent_router.py` 已保留在仓库根目录；下方每个示例均已拆分为独立脚本，可直接单行命令运行。
 
 | 序号 | 示例主题 | 学习目标 | 单独运行命令 |
 | :--- | :--- | :--- | :--- |
@@ -145,3 +157,12 @@ python demos/lesson17/example_6.py
 ```
 
 <<< @/../demos/lesson17/example_6.py
+
+## 常见踩坑与排错指南
+
+::: warning 实战避坑提示
+- 路由节点本身应优先使用低延迟、低成本的小模型 + 结构化输出，避免把路由做成性能瓶颈。
+- 复合问题可能同时命中多个领域，设计路由时要支持“多路并行派发（Fan-out）”而不仅是单选。
+:::
+
+<LessonChecklist slug="lesson17" :items="[&quot;掌握基于结构化输出实现高可靠性的意图路由器&quot;, &quot;理解单路路由与多路并行派发（Map-Reduce / Send）的区别&quot;, &quot;知道如何把多个垂直专家的局部结果融合成一致的最终回复&quot;]" challenge="给路由器增加一个 `fallback` 默认分支，当用户输入完全不属于任何专业领域时，直接由通用问答节点快速响应。" />
