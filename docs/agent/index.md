@@ -21,6 +21,8 @@ outline: [2, 3]
 | 章节 | 主题 | 核心内容 | 配套代码目录 |
 | :--- | :--- | :--- | :--- |
 | 第 01 章 | **[手写 Streamable HTTP](/agent/01-streamable-http)** | 理解 MCP 新一代传输协议：一个 `POST /mcp` 接口如何同时兼容普通 JSON 响应与 SSE 流式推送，以及客户端如何取消长任务 | `agent/01-streamable-http/` |
+| 第 02 章 | **[手写 Stdio 与双传输层架构](/agent/02-stdio)** | 理解本地父子进程 `stdin/stdout` 通信、日志隔离保护 `stdout`，以及用抽象基类与工厂模式统一 `stdio` 与 `http` | `agent/02-stdio/` |
+| 第 03 章 | **[手写 JSON-RPC 2.0 与 MCP 协议栈](/agent/03-jsonrpc)** | 用 Pydantic 校验 JSON-RPC 2.0 报文、消息分发工厂（`initialize` / `tools/list` / `tools/call`），以及手写 `@tool` 装饰器自动生成 `inputSchema` | `agent/03-jsonrpc/` |
 
 ## 推荐学习方式
 

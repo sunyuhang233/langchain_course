@@ -572,6 +572,8 @@ def main() -> None:
             "items": [
                 {"text": "专栏导读", "link": "/agent/"},
                 {"text": "01 手写 Streamable HTTP", "link": "/agent/01-streamable-http"},
+                {"text": "02 手写 Stdio 与双传输层架构", "link": "/agent/02-stdio"},
+                {"text": "03 手写 JSON-RPC 2.0 与 MCP 协议栈", "link": "/agent/03-jsonrpc"},
             ],
         },
     ]
