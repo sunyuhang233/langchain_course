@@ -867,3 +867,15 @@
   border: 1px solid var(--vp-c-divider);
   box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
 }
+
+/* 文档内图片支持点击放大预览 */
+.vp-doc img:not(.no-zoom) {
+  cursor: zoom-in;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.vp-doc img:not(.no-zoom):hover {
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+}

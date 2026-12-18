@@ -5,13 +5,15 @@ import ReadingProgress from './components/ReadingProgress.vue'
 import HomeDashboard from './components/HomeDashboard.vue'
 import LessonHeader from './components/LessonHeader.vue'
 import LessonChecklist from './components/LessonChecklist.vue'
+import ImageLightbox from './components/ImageLightbox.vue'
 import './custom.css'
 
 export default {
   extends: DefaultTheme,
   Layout() {
     return h(DefaultTheme.Layout, null, {
-      'layout-top': () => h(ReadingProgress)
+      'layout-top': () => h(ReadingProgress),
+      'layout-bottom': () => h(ImageLightbox)
     })
   },
   enhanceApp({ app }) {
