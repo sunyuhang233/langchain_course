@@ -22,6 +22,10 @@
         "link": "/agent/"
       },
       {
+        "text": "00 什么是 MCP？",
+        "link": "/agent/00-what-is-mcp"
+      },
+      {
         "text": "01 手写 Streamable HTTP",
         "link": "/agent/01-streamable-http"
       },

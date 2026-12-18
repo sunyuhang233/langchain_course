@@ -571,6 +571,7 @@ def main() -> None:
             "collapsed": False,
             "items": [
                 {"text": "专栏导读", "link": "/agent/"},
+                {"text": "00 什么是 MCP？", "link": "/agent/00-what-is-mcp"},
                 {"text": "01 手写 Streamable HTTP", "link": "/agent/01-streamable-http"},
                 {"text": "02 手写 Stdio 与双传输层架构", "link": "/agent/02-stdio"},
                 {"text": "03 手写 JSON-RPC 2.0 与 MCP 协议栈", "link": "/agent/03-jsonrpc"},

@@ -26,7 +26,7 @@ export default defineConfig({
       { text: '快速开始', link: '/guide/getting-started' },
       { text: '课程大纲', link: '/guide/curriculum' },
       { text: '开始学习 (L01)', link: '/lessons/lesson01' },
-      { text: 'Agent 学习', link: '/agent/01-streamable-http' }
+      { text: 'Agent 学习', link: '/agent/00-what-is-mcp' }
     ],
 
     sidebar,

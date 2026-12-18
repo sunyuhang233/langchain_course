@@ -20,7 +20,7 @@ hero:
       link: /guide/curriculum
     - theme: alt
       text: Agent 学习专栏
-      link: /agent/01-streamable-http
+      link: /agent/00-what-is-mcp
 
 features:
   - icon: 🧩
