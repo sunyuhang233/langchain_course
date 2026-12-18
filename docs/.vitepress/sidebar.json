@@ -14,6 +14,20 @@
     ]
   },
   {
+    "text": "Agent 学习（手写实战专栏）",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "专栏导读",
+        "link": "/agent/"
+      },
+      {
+        "text": "01 手写 Streamable HTTP",
+        "link": "/agent/01-streamable-http"
+      }
+    ]
+  },
+  {
     "text": "第一阶段：基础入门（Lesson 01-04）",
     "collapsed": false,
     "items": [

@@ -565,7 +565,15 @@ def main() -> None:
                 {"text": "快速开始与环境配置", "link": "/guide/getting-started"},
                 {"text": "完整课程大纲", "link": "/guide/curriculum"},
             ],
-        }
+        },
+        {
+            "text": "Agent 学习（手写实战专栏）",
+            "collapsed": False,
+            "items": [
+                {"text": "专栏导读", "link": "/agent/"},
+                {"text": "01 手写 Streamable HTTP", "link": "/agent/01-streamable-http"},
+            ],
+        },
     ]
 
     for stage in STAGES:

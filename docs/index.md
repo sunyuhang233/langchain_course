@@ -18,6 +18,9 @@ hero:
     - theme: alt
       text: 查看完整课程大纲
       link: /guide/curriculum
+    - theme: alt
+      text: Agent 学习专栏
+      link: /agent/01-streamable-http
 
 features:
   - icon: 🧩
