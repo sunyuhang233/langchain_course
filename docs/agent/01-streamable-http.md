@@ -18,23 +18,64 @@ outline: [2, 3]
 
 ---
 
-## 1. 为什么需要 Streamable HTTP？
+## 1. 为什么诞生 Streamable HTTP？（9 张图推演全过程）
 
-在写 Agent 或 MCP 工具时，不同工具的耗时差别非常大：
-- 查一条 Issue 详情（`get_issue`）：**几十毫秒**就能返回；
-- 汇总最近 3 个月的 450 个 PR（`summarize_prs`）：可能需要 **几秒甚至几十秒**。
+> 💡 **提示**：下方所有原版笔记图均支持**点击放大查看**、滚轮缩放与 `← / →` 翻页。
 
-如果只用传统方案，都会遇到明显痛点：
+### 1.1 开场：MCP 远程通信摆在面前的 3 种选择
 
-| 方案 | 工作方式 | 痛点 |
-| :--- | :--- | :--- |
-| **普通 HTTP (JSON)** | 发一次请求，等全部算完再一次性返回 | 慢任务要干等很久，客户端看不到进度，用户以为卡死了，也容易超时 |
-| **旧版 MCP (HTTP + SSE)** | 维护两条连接：一条 `GET /sse` 长连接收消息，另一条 `POST /message` 发请求 | 架构复杂，两条链路要靠 sessionId 对齐，断线重连麻烦，不利于无状态部署 |
-| **Streamable HTTP（本节主角）** | **只保留一个 `POST /mcp` 接口**，客户端声明“JSON 和 SSE 我都能接”，由服务端按需决定返回格式 | 既像普通 HTTP 一样简单，又支持慢任务流式推送进度和随时取消 |
+当 MCP Client 和 MCP Server 隔着网络通信时，官方能选的交互方式其实无非就 3 种：**① 普通 HTTP**（一问一答）、**② WebSocket**（长连接双向随时说）、**③ SSE**（服务端单向推送）。
+
+![00 开场：当时摆在面前的选择](/images/agent/01-streamable-http/00-three-choices.png)
+
+### 1.2 用同一个真实 Prompt 检验这 3 种方案
+
+假设用户在 Claude 里说：**“帮我看下 `#42` 这个 issue，再把最近 3 个月合进 main 的 PR 汇总一下”**——Claude 会让 GitHub MCP Server 做两件耗时完全不同的事：
+- **第 1 件（快）**：查 `#42` issue，瞬间返回；
+- **第 2 件（慢）**：汇总几百个 PR，要跑一分钟，用户希望实时看到进度（`已读 120 / 450`）。
+
+![01 同一个 prompt：在 Claude 里用 GitHub MCP](/images/agent/01-streamable-http/01-one-prompt.png)
+
+### 1.3 选择一：普通 HTTP（一问一答）——慢任务很痛苦
+
+查 issue 一问一答很合适，但遇到耗时任务就抓瞎了：服务端不会主动开口，不轮询会干等超时，轮询又得把一个工具拆成“开始 + 反复问好了没”。
+
+![02 选择一：普通 HTTP，一问一答](/images/agent/01-streamable-http/02-plain-http.jpg)
+
+### 1.4 选择二：WebSocket 长连接——每次调用都背建连成本
+
+WebSocket 确实能推进度，但就像“问一句几点吃饭也得先拨号等接通”，开销太重：
+
+![03 选择二：WebSocket 这类长连接](/images/agent/01-streamable-http/03-websocket.jpg)
+
+MCP 官方提案（PR #206）明确列出了**不用 WebSocket 的 3 个核心原因**：① 当 RPC 用太浪费；② 浏览器里 `new WebSocket(url)` 无法带 `Authorization` 请求头；③ 只有 `GET` 能升级成 WebSocket，而 MCP 请求是 `POST`，被迫多走一步。
+
+![04 为什么不用 WebSocket：官方提案原话](/images/agent/01-streamable-http/04-why-not-websocket.jpg)
+
+### 1.5 选择三：SSE——开销低，但“只能问一次”？
+
+SSE 本质上就是一个普通的 HTTP 响应（不需要握手升级协议，开一条非常便宜；且用 `fetch` 发 `POST` 一样能收 SSE），缺点是连接打开后只能服务端单向推、客户端不能再发第二个问题：
+
+![05 SSE：同样是长连接，开销还低](/images/agent/01-streamable-http/05-sse.jpg)
+
+**换个思路：既然开一条 SSE 这么便宜，那能不能把 SSE 当 HTTP 玩——每个问题开一条，刚好一问一条？**
+
+![06 那能不能把 SSE 当 HTTP 玩？](/images/agent/01-streamable-http/06-sse-as-http.png)
+
+### 1.6 最后一步进化：短请求直接回 JSON，长请求才升 SSE！
+
+查 issue 这种一下就能给完结果的短请求，其实连 SSE 都没必要开！更关键的是：**一个请求是短是长，Client 发的时候并不知道，只有 Server 干活时才知道。** 所以决定权交给服务端——**同一个 `POST /mcp`，快就直接回 JSON，慢就把这次回复变成 SSE 流：**
+
+![07 等等：短请求也开个 SSE？](/images/agent/01-streamable-http/07-short-request.jpg)
+
+于是 **2025-03-26，Streamable HTTP 正式诞生**（取代早期需要常驻 `GET /sse + POST /messages` 的旧版方案）：
+> **只有一个窗口 `/mcp`：现成的直接递给你（JSON），要现做的给你个取餐器好了震你（SSE 流）。`Streamable = 能流式回复，但不是必须`。**
+
+![08 2025-03-26：Streamable HTTP 诞生](/images/agent/01-streamable-http/08-streamable-http.jpg)
 
 ---
 
-## 2. 整体通信流程（先看图建立直觉）
+## 2. 本节手写代码的 3 个演示场景
 
 本节手写的代码包含 **3 个演示场景**，看懂下面三张流程，代码就懂了一大半：
 
